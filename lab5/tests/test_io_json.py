@@ -3,7 +3,7 @@
 import json
 import pytest
 
-from num_series.io_json import load_series_json, save_series_json
+from num_series_app.io_json import load_series_json, save_series_json
 
 
 class TestSaveAndLoadJSON:

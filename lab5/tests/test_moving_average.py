@@ -3,7 +3,7 @@
 import random
 import pytest
 
-from num_series.moving_average import (
+from num_series_app.moving_average import (
     benchmark_moving_average,
     centered_moving_average,
     exponential_moving_average,

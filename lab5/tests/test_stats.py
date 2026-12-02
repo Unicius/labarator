@@ -2,7 +2,7 @@
 
 import pytest
 
-from num_series.stats import mean, median, spread, summarize, trimmed_mean
+from num_series_app.stats import mean, median, spread, summarize, trimmed_mean
 
 
 class TestMean:

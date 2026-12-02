@@ -3,12 +3,12 @@
 import random
 import pytest
 
-from num_series.deque_average import (
+from num_series_app.deque_average import (
     centered_moving_average_deque,
     exponential_moving_average_deque,
     simple_moving_average_deque,
 )
-from num_series.moving_average import (
+from num_series_app.moving_average import (
     centered_moving_average,
     exponential_moving_average,
     simple_moving_average,

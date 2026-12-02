@@ -2,7 +2,7 @@
 
 import pytest
 
-from num_series.generator import (
+from num_series_app.generator import (
     _validate_n,
     random_series,
     sine_series,

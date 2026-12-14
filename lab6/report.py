@@ -1,17 +1,18 @@
-"""Реестр (таблица) и сводка по отгрузкам."""
+"""Реестр (таблица), сводка на defaultdict и множестве, экспорт в JSON."""
+from collections import defaultdict
 import json
 import os
-from collections import defaultdict
 
 
 def table(reg, ids, widths=(6, 12, 22, 10, 26, 9, 12)):
     head = ["ID", "Дата", "Продукт", "т", "Пункт назначения", "Трансп.", "Статус"]
-    lines = [" | ".join(h.ljust(w) for h, w in zip(head, widths))]
-    lines.append("-" * len(lines[0]))
+    lines = [" | ".join(h.ljust(w)[:w] for h, w in zip(head, widths))]
     for sid in ids:
         r = reg.records[sid]
-        row = [str(r[f]) for f in ("id", "date", "product", "volume",
-                                   "destination", "transport", "status")]
+        row = [
+            str(r[f])
+            for f in ("id", "date", "product", "volume", "destination", "transport", "status")
+        ]
         lines.append(" | ".join(v.ljust(w)[:w] for v, w in zip(row, widths)))
     return "\n".join(lines)
 
@@ -33,15 +34,14 @@ def summary(reg, ids):
     }
 
 
-def export_summary(reg, out_path=None):
-    """Экспорт сводки в summary.json рядом с файлом реестра (Задание 5.2 № 4)."""
-    ids = reg.all_ids()
+def export_summary(reg, ids, path=None):
+    """Меню 0 (5.2 №4). Пустой реестр -> False ДО открытия файла:
+    пустой файл-огрызок не создаётся.
+    """
     if not ids:
-        raise ValueError("реестр пуст, экспорт не выполнен")
-    if out_path is None:
-        base_dir = os.path.dirname(os.path.abspath(reg.path))
-        out_path = os.path.join(base_dir, "summary.json")
-    data = summary(reg, ids)
-    with open(out_path, "w", encoding="utf-8") as fh:
-        json.dump(data, fh, ensure_ascii=False, indent=2)
-    return out_path
+        return False
+    if path is None:
+        path = os.path.join(os.path.dirname(reg.path) or ".", "summary.json")
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(summary(reg, ids), fh, ensure_ascii=False, indent=2)
+    return True
